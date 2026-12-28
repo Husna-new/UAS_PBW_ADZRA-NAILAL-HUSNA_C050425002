@@ -3,7 +3,8 @@
 namespace App\Http\Controllers\Portal;
 
 use App\Http\Controllers\Controller;
-use App\Support\PortalData;
+use App\Models\Internship;
+use App\Models\Partner;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
@@ -11,80 +12,66 @@ class InternshipController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = strtolower(trim((string) $request->query('q', '')));
+        $query = trim((string) $request->query('q', ''));
         $status = trim((string) $request->query('status', ''));
         $studyProgram = trim((string) $request->query('jurusan', ''));
 
-        $internships = array_values(array_filter(PortalData::internships(), function (array $internship) use ($query, $status, $studyProgram): bool {
-            if ($status !== '' && $internship['status'] !== $status) {
-                return false;
-            }
-
-            if ($studyProgram !== '' && $internship['study_program'] !== $studyProgram) {
-                return false;
-            }
-
-            if ($query === '') {
-                return true;
-            }
-
-            $partner = PortalData::partnerBySlug($internship['partner_slug']);
-
-            return str_contains(strtolower($internship['title']), $query)
-                || str_contains(strtolower($internship['location']), $query)
-                || str_contains(strtolower($internship['study_program']), $query)
-                || str_contains(strtolower((string) ($partner['name'] ?? '')), $query);
-        }));
-
-        $internships = array_map(function (array $internship): array {
-            $internship['partner'] = PortalData::partnerBySlug($internship['partner_slug']);
-
-            return $internship;
-        }, $internships);
-
-        $studyPrograms = array_values(array_unique(array_column(PortalData::internships(), 'study_program')));
-        sort($studyPrograms);
+        $internships = Internship::query()
+            ->with('partner')
+            ->where('is_active', true)
+            ->when($status !== '', fn ($queryBuilder) => $queryBuilder->where('status', $status))
+            ->when($studyProgram !== '', fn ($queryBuilder) => $queryBuilder->where('study_program', $studyProgram))
+            ->when($query !== '', function ($queryBuilder) use ($query) {
+                $pattern = '%'.addcslashes($query, '%_').'%';
+                $queryBuilder->where(function ($queryBuilder) use ($pattern) {
+                    $queryBuilder->whereLike('title', $pattern)
+                        ->orWhereLike('location', $pattern)
+                        ->orWhereLike('study_program', $pattern)
+                        ->orWhereHas('partner', fn ($partnerQuery) => $partnerQuery->whereLike('name', $pattern));
+                });
+            })
+            ->orderByDesc('deadline')
+            ->get();
 
         return view('public.internships.index', [
-            'announcement' => PortalData::announcement(),
-            'footerLinks' => PortalData::footerLinks(),
             'internships' => $internships,
-            'partners' => PortalData::partners(),
-            'studyPrograms' => $studyPrograms,
+            'partners' => Partner::query()->with('internships')->where('is_active', true)->orderBy('name')->get(),
+            'studyPrograms' => Internship::query()
+                ->where('is_active', true)
+                ->distinct()
+                ->orderBy('study_program')
+                ->pluck('study_program')
+                ->filter()
+                ->values()
+                ->all(),
             'statuses' => ['Dibuka', 'Prioritas Mitra', 'Segera Ditutup', 'Ditutup'],
             'query' => $query,
             'status' => $status,
             'studyProgram' => $studyProgram,
-            'openInternshipCount' => count(array_filter(
-                PortalData::internships(),
-                fn (array $internship): bool => $internship['status'] !== 'Ditutup',
-            )),
+            'openInternshipCount' => Internship::query()
+                ->where('is_active', true)
+                ->where('status', '!=', 'Ditutup')
+                ->count(),
         ]);
     }
 
     public function show(string $slug): View
     {
-        $internship = PortalData::internshipBySlug($slug);
-        abort_unless($internship !== null, 404);
+        $internship = Internship::query()
+            ->with('partner')
+            ->where('slug', $slug)
+            ->where('is_active', true)
+            ->firstOrFail();
 
-        $internship['partner'] = PortalData::partnerBySlug($internship['partner_slug']);
+        $relatedInternships = Internship::query()
+            ->with('partner')
+            ->where('slug', '!=', $internship->slug)
+            ->where('is_active', true)
+            ->where('status', '!=', 'Ditutup')
+            ->orderByDesc('deadline')
+            ->take(3)
+            ->get();
 
-        $related = array_values(array_filter(
-            PortalData::internships(),
-            fn (array $item): bool => $item['slug'] !== $internship['slug'] && $item['status'] !== 'Ditutup',
-        ));
-        $related = array_slice($related, 0, 3);
-        $related = array_map(function (array $item): array {
-            $item['partner'] = PortalData::partnerBySlug($item['partner_slug']);
-
-            return $item;
-        }, $related);
-
-        return view('public.internships.show', [
-            'announcement' => PortalData::announcement(),
-            'footerLinks' => PortalData::footerLinks(),
-            'internship' => $internship,
-            'relatedInternships' => $related,
-        ]);
+        return view('public.internships.show', compact('internship', 'relatedInternships'));
     }
 }

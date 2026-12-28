@@ -17,6 +17,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Upload Disk untuk Media Portal
+    |--------------------------------------------------------------------------
+    |
+    | Seluruh unggahan gambar admin (logo mitra, foto berita, hero, fasilitas)
+    | disimpan melalui disk ini. Ubah FILESYSTEM_UPLOAD_DISK di .env untuk
+    | memindahkan penyimpanan ke disk lain (misalnya s3) tanpa mengubah kode.
+    |
+    */
+    'upload_disk' => env('FILESYSTEM_UPLOAD_DISK', 'public'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |

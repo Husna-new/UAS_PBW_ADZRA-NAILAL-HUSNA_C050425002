@@ -6,7 +6,7 @@
 @endphp
 
 <footer id="sistem-informasi" class="bg-light-primary text-light-on-primary border-t border-light-tertiary">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         <div class="flex flex-col gap-3">
             <div class="font-headline text-title-md text-accent">Politeknik Negeri Banjarmasin</div>
             <p class="font-body text-body-md text-light-primary-container">

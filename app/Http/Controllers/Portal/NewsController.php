@@ -3,72 +3,71 @@
 namespace App\Http\Controllers\Portal;
 
 use App\Http\Controllers\Controller;
-use App\Support\PortalData;
+use App\Models\Post;
 use Illuminate\Contracts\View\View;
-use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Http\Request;
 
 class NewsController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = strtolower(trim((string) $request->query('q', '')));
+        $query = trim((string) $request->query('q', ''));
         $category = trim((string) $request->query('kategori', ''));
 
-        $posts = array_values(array_filter(PortalData::posts(), function (array $post) use ($query, $category): bool {
-            if ($category !== '' && $post['category'] !== $category) {
-                return false;
-            }
+        $posts = Post::query()
+            ->where('is_published', true)
+            ->when($category !== '', fn ($queryBuilder) => $queryBuilder->where('category', $category))
+            ->when($query !== '', function ($queryBuilder) use ($query) {
+                $pattern = '%'.addcslashes($query, '%_').'%';
+                $queryBuilder->where(function ($queryBuilder) use ($pattern) {
+                    $queryBuilder->whereLike('title', $pattern)
+                        ->orWhereLike('excerpt', $pattern)
+                        ->orWhereLike('category', $pattern);
+                });
+            })
+            ->orderByDesc('published_at')
+            ->paginate(4)
+            ->withQueryString();
 
-            if ($query === '') {
-                return true;
-            }
-
-            return str_contains(strtolower($post['title']), $query)
-                || str_contains(strtolower($post['excerpt']), $query)
-                || str_contains(strtolower($post['category']), $query);
-        }));
-
-        $perPage = 4;
-        $currentPage = max(1, (int) $request->query('page', 1));
-        $offset = ($currentPage - 1) * $perPage;
-        $paginated = new LengthAwarePaginator(
-            array_slice($posts, $offset, $perPage),
-            count($posts),
-            $perPage,
-            $currentPage,
-            ['path' => route('berita.index')],
-        );
-        $paginated->appends($request->only(['q', 'kategori']));
+        $canonical = ['Kemitraan Industri', 'Prestasi Vokasi', 'Magang & Karier', 'Akademik', 'Pengumuman'];
+        $categories = Post::query()
+            ->where('is_published', true)
+            ->distinct()
+            ->orderBy('category')
+            ->pluck('category')
+            ->filter()
+            ->sortBy(fn (string $item): int => array_search($item, $canonical, true) === false
+                ? 999
+                : (int) array_search($item, $canonical, true))
+            ->values()
+            ->all();
 
         return view('public.berita.index', [
-            'announcement' => PortalData::announcement(),
-            'footerLinks' => PortalData::footerLinks(),
-            'posts' => $paginated,
-            'categories' => ['Kemitraan Industri', 'Prestasi Vokasi', 'Magang & Karier', 'Akademik', 'Pengumuman'],
+            'posts' => $posts,
+            'categories' => $categories,
             'query' => $query,
             'category' => $category,
-            'totalPosts' => count(PortalData::posts()),
-            'featuredPost' => PortalData::posts()[0],
+            'totalPosts' => Post::query()->where('is_published', true)->count(),
+            'featuredPost' => Post::query()->where('is_published', true)->where('type', 'berita')->orderByDesc('published_at')->first(),
         ]);
     }
 
     public function show(string $slug): View
     {
-        $post = PortalData::postBySlug($slug);
-        abort_unless($post !== null, 404);
+        $post = Post::query()
+            ->with('author')
+            ->where('slug', $slug)
+            ->where('is_published', true)
+            ->firstOrFail();
 
-        $related = array_values(array_filter(
-            PortalData::posts(),
-            fn (array $item): bool => $item['slug'] !== $post['slug'] && $item['category'] !== 'Pengumuman',
-        ));
-        $related = array_slice($related, 0, 3);
+        $relatedPosts = Post::query()
+            ->where('slug', '!=', $post->slug)
+            ->where('is_published', true)
+            ->where('type', 'berita')
+            ->orderByDesc('published_at')
+            ->take(3)
+            ->get();
 
-        return view('public.berita.show', [
-            'announcement' => PortalData::announcement(),
-            'footerLinks' => PortalData::footerLinks(),
-            'post' => $post,
-            'relatedPosts' => $related,
-        ]);
+        return view('public.berita.show', compact('post', 'relatedPosts'));
     }
 }

@@ -3,32 +3,40 @@
 namespace App\Http\Controllers\Portal;
 
 use App\Http\Controllers\Controller;
-use App\Support\PortalData;
+use App\Models\Facility;
+use App\Models\HeroSlide;
+use App\Models\Internship;
+use App\Models\Partner;
+use App\Models\Post;
+use App\Models\StudyProgram;
+use App\Models\Testimonial;
+use App\Support\PortalContent;
 use Illuminate\Contracts\View\View;
 
 class HomeController extends Controller
 {
     public function index(): View
     {
-        $internships = array_values(array_filter(
-            PortalData::internships(),
-            fn (array $internship): bool => $internship['status'] !== 'Ditutup',
-        ));
+        $openInternships = Internship::query()
+            ->with('partner')
+            ->where('is_active', true)
+            ->where('status', '!=', 'Ditutup')
+            ->orderBy('deadline');
+
+        $partners = Partner::query()->where('is_active', true)->orderBy('name')->get();
 
         return view('public.home', [
-            'announcement' => PortalData::announcement(),
-            'footerLinks' => PortalData::footerLinks(),
-            'slides' => PortalData::heroSlides(),
-            'featuredInternships' => array_slice($internships, 0, 3),
-            'partners' => PortalData::partners(),
-            'director' => PortalData::director(),
-            'posts' => array_slice(PortalData::posts(), 0, 4),
-            'announcements' => PortalData::announcements(),
-            'studyPrograms' => array_slice(PortalData::studyPrograms(), 0, 3),
-            'featuredFacility' => PortalData::facilities()[0],
-            'testimonials' => PortalData::testimonials(),
-            'openInternshipCount' => count($internships),
-            'partnerCount' => count(PortalData::partners()),
+            'slides' => HeroSlide::query()->where('is_active', true)->orderBy('sort_order')->orderBy('id')->get(),
+            'featuredInternships' => (clone $openInternships)->take(3)->get(),
+            'partners' => $partners,
+            'director' => PortalContent::director(),
+            'posts' => Post::query()->where('is_published', true)->where('type', 'berita')->orderByDesc('published_at')->take(4)->get(),
+            'announcements' => Post::query()->where('is_published', true)->where('type', 'pengumuman')->orderByDesc('published_at')->take(3)->get(),
+            'studyPrograms' => StudyProgram::query()->where('is_active', true)->orderBy('sort_order')->orderBy('id')->take(3)->get(),
+            'featuredFacility' => Facility::query()->where('is_active', true)->orderBy('sort_order')->orderBy('id')->first(),
+            'testimonials' => Testimonial::query()->where('is_active', true)->orderBy('sort_order')->orderBy('id')->get(),
+            'openInternshipCount' => (clone $openInternships)->count(),
+            'partnerCount' => $partners->count(),
         ]);
     }
 }

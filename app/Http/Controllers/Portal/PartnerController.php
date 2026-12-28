@@ -3,31 +3,21 @@
 namespace App\Http\Controllers\Portal;
 
 use App\Http\Controllers\Controller;
-use App\Support\PortalData;
+use App\Models\Internship;
+use App\Models\Partner;
 use Illuminate\Contracts\View\View;
 
 class PartnerController extends Controller
 {
     public function index(): View
     {
-        $partners = array_map(function (array $partner): array {
-            $partner['open_quota'] = PortalData::openQuotaForPartner($partner['slug']);
-            $partner['internship_count'] = count(array_filter(
-                PortalData::internships(),
-                fn (array $internship): bool => $internship['partner_slug'] === $partner['slug'],
-            ));
-
-            return $partner;
-        }, PortalData::partners());
-
         return view('public.partners.index', [
-            'announcement' => PortalData::announcement(),
-            'footerLinks' => PortalData::footerLinks(),
-            'partners' => $partners,
-            'openInternshipCount' => count(array_filter(
-                PortalData::internships(),
-                fn (array $internship): bool => $internship['status'] !== 'Ditutup',
-            )),
+            'partners' => Partner::query()->with('internships')->where('is_active', true)->orderBy('name')->get(),
+            'internships' => Internship::query()->with('partner')->where('is_active', true)->orderByDesc('deadline')->get(),
+            'openInternshipCount' => Internship::query()
+                ->where('is_active', true)
+                ->where('status', '!=', 'Ditutup')
+                ->count(),
         ]);
     }
 }

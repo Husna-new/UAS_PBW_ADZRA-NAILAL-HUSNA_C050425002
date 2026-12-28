@@ -3,7 +3,11 @@
 @section('title', 'Fasilitas — Portal Politeknik Negeri Banjarmasin')
 
 @section('content')
-    <main class="max-w-7xl mx-auto px-6 lg:px-8 py-12 w-full flex flex-col gap-10">
+    @php
+        $assetUrl = fn (?string $url): ?string => $url ? (str_starts_with($url, 'http') ? $url : asset($url)) : null;
+    @endphp
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full flex flex-col gap-10">
         <div class="flex flex-col gap-2 border-b border-light-outline-variant pb-8">
             <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider">Sarana Praktik &amp; Pembelajaran</span>
             <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary">Fasilitas Kampus</h1>
@@ -15,13 +19,15 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             @foreach ($facilities as $facility)
                 <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col h-full">
-                    <img src="{{ asset($facility['image']) }}" alt="{{ $facility['name'] }}" class="w-full h-52 object-cover" loading="lazy">
+                    @if ($facility->image_url)
+                        <img src="{{ $assetUrl($facility->image_url) }}" alt="{{ $facility->name }}" class="w-full h-52 object-cover" loading="lazy">
+                    @endif
                     <div class="p-6 flex flex-col gap-3 flex-1">
-                        <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider">{{ $facility['category'] }}</span>
-                        <h2 class="font-title text-title-md text-light-primary">{{ $facility['name'] }}</h2>
-                        <p class="font-body text-body-md text-light-on-surface-variant">{{ $facility['description'] }}</p>
+                        <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider">{{ $facility->category }}</span>
+                        <h2 class="font-title text-title-md text-light-primary">{{ $facility->name }}</h2>
+                        <p class="font-body text-body-md text-light-on-surface-variant">{{ $facility->description }}</p>
                         <div class="mt-auto pt-4 border-t border-light-outline-variant flex flex-wrap gap-2">
-                            @foreach ($facility['highlights'] as $highlight)
+                            @foreach ($facility->highlights ?? [] as $highlight)
                                 <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">{{ $highlight }}</span>
                             @endforeach
                         </div>

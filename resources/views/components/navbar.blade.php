@@ -10,13 +10,13 @@
 @endphp
 
 <header x-data="{ open: false }" class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant shadow-sm">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
-        <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0">
-            <div class="w-11 h-11 rounded bg-light-primary flex items-center justify-center text-accent shrink-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+        <a href="{{ route('home') }}" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded bg-light-primary flex items-center justify-center text-accent shrink-0">
                 <x-icon name="school" class="w-6 h-6" />
             </div>
-            <div class="flex flex-col">
-                <span class="font-headline text-title-md text-light-primary leading-tight">Politeknik Negeri Banjarmasin</span>
+            <div class="flex flex-col min-w-0">
+                <span class="font-headline text-title-md text-light-primary leading-tight truncate">Politeknik Negeri Banjarmasin</span>
                 <span class="font-body text-label-sm text-light-on-surface-variant hidden sm:block">Portal Kemitraan Industri &amp; Magang</span>
             </div>
         </a>
@@ -70,7 +70,7 @@
         aria-label="Navigasi Mobile"
         class="lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest"
     >
-        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col gap-1">
             @foreach ($navItems as $item)
                 <a
                     href="{{ $item['url'] }}"

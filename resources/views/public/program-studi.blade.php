@@ -3,7 +3,7 @@
 @section('title', 'Program Studi — Portal Politeknik Negeri Banjarmasin')
 
 @section('content')
-    <main class="max-w-7xl mx-auto px-6 lg:px-8 py-12 w-full flex flex-col gap-10">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full flex flex-col gap-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
             <div class="flex flex-col gap-2">
                 <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider">Pendidikan Vokasi Terapan</span>
@@ -22,13 +22,13 @@
             @foreach ($studyPrograms as $program)
                 <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-4 h-full">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="font-mono text-mono-sm text-light-secondary">{{ $program['code'] }}</span>
-                        <span class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">{{ $program['degrees'] }}</span>
+                        <span class="font-mono text-mono-sm text-light-secondary">{{ $program->code }}</span>
+                        <span class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">{{ $program->degree ?: 'D3 & D4' }}</span>
                     </div>
-                    <h2 class="font-headline text-headline-sm text-light-primary">{{ $program['title'] }}</h2>
-                    <p class="font-body text-body-md text-light-on-surface-variant">{{ $program['description'] }}</p>
+                    <h2 class="font-headline text-headline-sm text-light-primary">{{ $program->name }}</h2>
+                    <p class="font-body text-body-md text-light-on-surface-variant">{{ $program->description }}</p>
                     <div class="mt-auto pt-4 border-t border-light-outline-variant flex flex-wrap gap-2">
-                        @foreach ($program['focus'] as $focus)
+                        @foreach ($program->focus ?? [] as $focus)
                             <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">{{ $focus }}</span>
                         @endforeach
                     </div>
@@ -40,7 +40,7 @@
             <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider">Mitra Pendukung Program Studi</span>
             <div class="flex flex-wrap items-center gap-x-6 gap-y-3 font-headline text-title-md text-light-primary">
                 @foreach ($partners as $partner)
-                    <span>{{ $partner['name'] }}</span>
+                    <span>{{ $partner->name }}</span>
                 @endforeach
             </div>
             <a href="{{ route('partners.index') }}" class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline self-start">

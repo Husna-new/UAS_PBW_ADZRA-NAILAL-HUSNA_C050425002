@@ -3,7 +3,11 @@
 @section('title', 'Daftar Berita — Portal Politeknik Negeri Banjarmasin')
 
 @section('content')
-    <main class="max-w-7xl mx-auto px-6 lg:px-8 py-12 w-full flex flex-col gap-10">
+    @php
+        $assetUrl = fn (?string $url): ?string => $url ? (str_starts_with($url, 'http') ? $url : asset($url)) : null;
+    @endphp
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full flex flex-col gap-10">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-light-outline-variant pb-8">
             <div class="flex flex-col gap-2">
                 <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider">Publikasi Resmi Humas Poliban</span>
@@ -50,22 +54,24 @@
             @endforeach
         </div>
 
-        @if ($query === '' && $category === '')
+        @if ($query === '' && $category === '' && $featuredPost)
             <a
-                href="{{ route('berita.show', $featuredPost['slug']) }}"
+                href="{{ route('berita.show', $featuredPost->slug) }}"
                 class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden grid grid-cols-1 lg:grid-cols-12 hover:border-light-primary hover:shadow-md transition-colors duration-state-change"
             >
                 <div class="lg:col-span-6">
-                    <img src="{{ asset($featuredPost['image']) }}" alt="{{ $featuredPost['title'] }}" class="w-full h-72 lg:h-full object-cover">
+                    @if ($featuredPost->image_url)
+                        <img src="{{ $assetUrl($featuredPost->image_url) }}" alt="{{ $featuredPost->title }}" class="w-full h-72 lg:h-full object-cover">
+                    @endif
                 </div>
-                <div class="lg:col-span-6 p-8 flex flex-col justify-between gap-4">
+                <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-4">
                     <div class="flex flex-col gap-3">
-                        <div class="flex items-center gap-3">
+                        <div class="flex flex-wrap items-center gap-3">
                             <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm">Sorotan Utama</span>
-                            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">{{ \App\Support\PortalData::formatDate($featuredPost['date']) }}</span>
+                            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">{{ \App\Support\PortalFormat::formatDate($featuredPost->date) }}</span>
                         </div>
-                        <h2 class="font-headline text-headline-md text-light-primary group-hover:underline">{{ $featuredPost['title'] }}</h2>
-                        <p class="font-body text-body-lg text-light-on-surface-variant">{{ $featuredPost['excerpt'] }}</p>
+                        <h2 class="font-headline text-headline-md text-light-primary group-hover:underline">{{ $featuredPost->title }}</h2>
+                        <p class="font-body text-body-lg text-light-on-surface-variant">{{ $featuredPost->excerpt }}</p>
                     </div>
                     <div class="flex items-center gap-2 font-label text-label-lg text-light-primary">
                         <span>Baca Selengkapnya</span>

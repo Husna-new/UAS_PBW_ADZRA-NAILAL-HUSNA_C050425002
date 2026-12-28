@@ -11,15 +11,15 @@
     <div class="min-h-screen flex flex-col">
         <!-- Top Utility Bar -->
         <div class="bg-light-primary text-light-on-primary border-b border-light-tertiary">
-            <div class="max-w-7xl mx-auto px-6 lg:px-8 py-2 flex items-center justify-between gap-4">
-                <span class="font-label text-label-sm flex items-center gap-1.5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                <span class="font-label text-label-sm flex items-center gap-1.5 min-w-0">
                     <x-icon name="campaign" class="w-4 h-4 text-accent shrink-0" />
-                    <span>{{ $announcement ?? \App\Support\PortalData::announcement() }}</span>
+                    <span class="break-words">{{ $announcement ?? 'Portal Kemitraan Industri & Magang Poliban' }}</span>
                 </span>
                 <div class="hidden sm:flex items-center gap-5 shrink-0">
                     <a href="#sistem-informasi" class="font-label text-label-sm hover:text-accent transition-colors duration-state-change">SIAKAD</a>
                     <a href="{{ route('internships.index') }}" class="font-label text-label-sm hover:text-accent transition-colors duration-state-change">SIMAGANG</a>
-                    <a href="#sistem-informasi" class="font-label text-label-sm text-accent hover:underline inline-flex items-center gap-1">
+                    <a href="{{ auth()->check() ? route('admin.dashboard') : route('login') }}" class="font-label text-label-sm text-accent hover:underline inline-flex items-center gap-1">
                         <x-icon name="admin" class="w-4 h-4" />
                         Portal Admin
                     </a>
@@ -33,7 +33,7 @@
             @yield('content')
         </main>
 
-        <x-footer :links="$footerLinks ?? \App\Support\PortalData::footerLinks()" />
+        <x-footer :links="$footerLinks ?? []" />
     </div>
 </body>
 </html>

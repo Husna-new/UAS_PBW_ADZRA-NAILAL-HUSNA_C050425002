@@ -1,9 +1,9 @@
-@props(['paginator'])
+@props(['paginator', 'label' => 'berita'])
 
 @if ($paginator->hasPages())
     <nav aria-label="Navigasi Halaman" class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-light-outline-variant">
         <p class="font-body text-body-md text-light-on-surface-variant">
-            Menampilkan {{ $paginator->firstItem() }}–{{ $paginator->lastItem() }} dari {{ $paginator->total() }} berita
+            Menampilkan {{ $paginator->firstItem() }}–{{ $paginator->lastItem() }} dari {{ $paginator->total() }} {{ $label }}
         </p>
         <div class="flex items-center gap-1.5">
             @if ($paginator->onFirstPage())
