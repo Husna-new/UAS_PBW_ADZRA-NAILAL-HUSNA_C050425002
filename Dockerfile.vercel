@@ -23,11 +23,4 @@ RUN chown -R www-data:www-data storage bootstrap/cache /config/caddy /data/caddy
  && setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/frankenphp
 USER www-data
 CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
-Caddyfile:
-:{$PORT:80} {
-    root * /app/public
-    encode zstd gzip
-    php_server {
-        try_files {path} index.php
-    }
-}
+
