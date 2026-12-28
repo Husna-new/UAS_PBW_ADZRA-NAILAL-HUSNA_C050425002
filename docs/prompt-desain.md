@@ -1,0 +1,4 @@
+Rancang antarmuka web portal Politeknik Negeri Banjarmasin, bahasa Indonesia, dengan fokus utama pada mitra industri dan lowongan magang.
+Gaya: resmi, modern, bersih. Warna utama Deep Slate Blue, latar belakang Putih gading yang bersih, dan aksen kuning emas untuk tombol serta sorotan status penting.
+Halaman desktop: (1) Beranda: navbar, hero slider, sambutan pimpinan, mitra industri & lowongan magang, berita, pengumuman, program studi, fasilitas, testimoni, footer tautan sistem informasi; (2) Daftar dan detail berita; (3) Daftar mitra industri dan lowongan magang; (4) Login admin; (5) Dashboard admin dengan sidebar; (6) Tabel dan form kelola berita, mitra industri, dan lowongan magang.
+Gunakan komponen dan tipografi yang konsisten di semua halaman.

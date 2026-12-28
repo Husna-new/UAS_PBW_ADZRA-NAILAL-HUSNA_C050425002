@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mitra Industri &amp; Lowongan Magang — Portal Politeknik Negeri Banjarmasin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Utility Bar -->
+    <div class="bg-light-primary text-light-on-primary border-b border-light-tertiary">
+      <div class="max-w-7xl mx-auto px-8 py-2 flex items-center justify-between gap-4">
+        <span class="font-label text-label-sm flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-base text-accent" aria-hidden="true">campaign</span>
+          Pendaftaran Magang Industri Semester Genap 2027 Dibuka hingga 20 Jan 2027
+        </span>
+        <div class="flex items-center gap-5">
+          <a href="#sistem-informasi" class="font-label text-label-sm hover:text-accent">SIAKAD</a>
+          <a href="#sistem-informasi" class="font-label text-label-sm hover:text-accent">SIMAGANG</a>
+          <a href="LoginAdmin.html" class="font-label text-label-sm text-accent hover:underline flex items-center gap-1">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">admin_panel_settings</span>
+            Portal Admin
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Sticky Navbar -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant shadow-sm">
+      <div class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between gap-6">
+        <a href="Beranda.html" class="flex items-center gap-3 shrink-0">
+          <div class="w-11 h-11 rounded bg-light-primary flex items-center justify-center text-accent shrink-0">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-primary leading-tight">Politeknik Negeri Banjarmasin</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant">Portal Kemitraan Industri &amp; Magang</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-7">
+          <a href="Beranda.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-2">Beranda</a>
+          <a href="Profil.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-2">Profil</a>
+          <a href="MitraDanLowonganMagang.html" class="font-label text-label-lg text-light-primary border-b-2 border-accent py-2">Mitra &amp; Magang</a>
+          <a href="DaftarBerita.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-2">Berita</a>
+          <a href="Beranda.html#program-studi" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-2">Program Studi</a>
+          <a href="Beranda.html#fasilitas" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-2">Fasilitas</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            href="MitraDanLowonganMagang.html"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change shadow-sm"
+          >
+            <span data-design-text-token="label-lg">Cari Lowongan</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl mx-auto px-8 py-12 w-full flex flex-col gap-8">
+      <!-- Page Header & Tab Switcher -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-light-outline-variant pb-6">
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider">Direktori Resmi Kemitraan Poliban</span>
+          <h1 class="font-headline text-headline-lg text-light-primary">Mitra Industri &amp; Lowongan Magang</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">
+            Telusuri posisi magang aktif berdasarkan jurusan atau kenali profil perusahaan mitra yang bekerja sama dengan Politeknik Negeri Banjarmasin.
+          </p>
+        </div>
+
+        <div class="inline-flex rounded-md bg-light-surface-container p-1 border border-light-outline-variant self-start">
+          <button type="button" id="tab-lowongan" onclick="switchTab('lowongan')" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            Lowongan Magang (6)
+          </button>
+          <button type="button" id="tab-mitra" onclick="switchTab('mitra')" class="px-4 py-2 rounded text-light-on-surface-variant font-label text-label-lg hover:text-light-primary transition-colors duration-state-change">
+            Mitra Industri (6)
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+        <div class="md:col-span-5">
+          <label
+            data-component-id="input-field-icon"
+            data-component-type="input-field"
+            data-component-variant="with-icon"
+            class="flex flex-col gap-1.5 w-full"
+          >
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Kata Kunci</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-light-outline text-xl absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input
+                type="search"
+                placeholder="Cari posisi, perusahaan, atau lokasi..."
+                class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3.5 py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary-container"
+              >
+            </div>
+          </label>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-1.5">
+          <label for="filter-jurusan" class="font-label text-label-sm text-light-on-surface-variant">Jurusan Terkait</label>
+          <select id="filter-jurusan" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container">
+            <option>Semua Jurusan</option>
+            <option>Teknik Elektro &amp; Informatika</option>
+            <option>Teknik Mesin &amp; Alat Berat</option>
+            <option>Teknik Sipil &amp; Kebumian</option>
+            <option>Akuntansi &amp; Administrasi Bisnis</option>
+          </select>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-1.5">
+          <label for="filter-status" class="font-label text-label-sm text-light-on-surface-variant">Status</label>
+          <select id="filter-status" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-container">
+            <option>Semua Status</option>
+            <option>Dibuka</option>
+            <option>Prioritas Mitra</option>
+            <option>Segera Ditutup</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <button type="button" class="w-full py-2.5 px-4 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-tertiary transition-colors duration-state-change">
+            Terapkan Filter
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel 1: Lowongan Magang -->
+      <section id="panel-lowongan" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Dibuka</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Kuota: 12</span>
+            </div>
+            <header class="flex flex-col gap-1">
+              <h2 class="font-title text-title-md text-light-primary" data-design-text-token="title-md">Teknisi Pemeliharaan Alat Berat</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">PT Adaro Indonesia Tbk • Tabalong</p>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Durasi 6 bulan • D3 Teknik Mesin &amp; Alat Berat • Fasilitas asrama dan uang saku bulanan.
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Tutup: 18 Jan 2027</span>
+            <button type="button" class="px-4 py-2 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">Lihat Detail Magang</button>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm">
+                <span data-design-text-token="label-sm">Prioritas Mitra</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Kuota: 8</span>
+            </div>
+            <header class="flex flex-col gap-1">
+              <h2 class="font-title text-title-md text-light-primary" data-design-text-token="title-md">Junior Network &amp; Cloud Engineer</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">PT Telkom Indonesia • Banjarmasin</p>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Durasi 6 bulan • D3/D4 Teknik Informatika &amp; Elektronika • Konversi 20 SKS MBKM.
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Tutup: 15 Jan 2027</span>
+            <button type="button" class="px-4 py-2 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">Lihat Detail Magang</button>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Segera Ditutup</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Kuota: 5</span>
+            </div>
+            <header class="flex flex-col gap-1">
+              <h2 class="font-title text-title-md text-light-primary" data-design-text-token="title-md">Asisten Pengawasan Proyek Sipil</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">PT Wijaya Karya Tbk • Banjarbaru</p>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Durasi 5 bulan • D3/D4 Teknik Sipil &amp; Bangunan Gedung • Pelatihan sertifikasi K3.
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Tutup: 05 Jan 2027</span>
+            <button type="button" class="px-4 py-2 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">Lihat Detail Magang</button>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Dibuka</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Kuota: 6</span>
+            </div>
+            <header class="flex flex-col gap-1">
+              <h2 class="font-title text-title-md text-light-primary" data-design-text-token="title-md">Analis Operasional &amp; Perbankan</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Bank Kalsel Kantor Pusat • Banjarmasin</p>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Durasi 6 bulan • D3/D4 Akuntansi &amp; Keuangan Perbankan • Peluang ikatan dinas.
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Tutup: 22 Jan 2027</span>
+            <button type="button" class="px-4 py-2 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">Lihat Detail Magang</button>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Dibuka</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Kuota: 10</span>
+            </div>
+            <header class="flex flex-col gap-1">
+              <h2 class="font-title text-title-md text-light-primary" data-design-text-token="title-md">Teknisi Distribusi Tenaga Listrik</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">PT PLN (Persero) UIW Kalselteng • Banjarbaru</p>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Durasi 6 bulan • D3 Teknik Listrik • Pendampingan langsung oleh mentor lapangan PLN.
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Tutup: 25 Jan 2027</span>
+            <button type="button" class="px-4 py-2 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">Lihat Detail Magang</button>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Ditutup</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Kuota: 4</span>
+            </div>
+            <header class="flex flex-col gap-1">
+              <h2 class="font-title text-title-md text-light-primary" data-design-text-token="title-md">Staf Pengendalian Mutu Pelabuhan</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">PT Pelindo (Persero) Regional 3 • Banjarmasin</p>
+            </header>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Durasi 6 bulan • D3 Administrasi Bisnis &amp; Logistik • Seleksi tahap wawancara selesai.
+            </p>
+          </div>
+          <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Tutup: 20 Des 2026</span>
+            <button type="button" disabled class="px-4 py-2 rounded bg-light-surface-container-high text-light-outline font-label text-label-lg cursor-not-allowed">Kuota Penuh</button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Panel 2: Mitra Industri (hidden by default) -->
+      <section id="panel-mitra" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch" hidden>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-secondary">Pertambangan &amp; Energi</span>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">MoU Aktif</span>
+            </div>
+            <h2 class="font-title text-title-md text-light-primary">PT Adaro Indonesia Tbk</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Tanjung, Tabalong • Mitra sejak 2018 • 3 program magang aktif.</p>
+          </div>
+          <div class="pt-3 border-t border-light-outline-variant font-mono text-mono-sm text-light-primary">12 Kuota Terbuka</div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-secondary">Telekomunikasi &amp; TI</span>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">MoU Aktif</span>
+            </div>
+            <h2 class="font-title text-title-md text-light-primary">PT Telkom Indonesia (Persero) Tbk</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Banjarmasin • Mitra sejak 2019 • Penyelarasan kurikulum TI.</p>
+          </div>
+          <div class="pt-3 border-t border-light-outline-variant font-mono text-mono-sm text-light-primary">8 Kuota Terbuka</div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-secondary">Konstruksi &amp; Infrastruktur</span>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">MoU Aktif</span>
+            </div>
+            <h2 class="font-title text-title-md text-light-primary">PT Wijaya Karya (Persero) Tbk</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Banjarbaru • Proyek strategis nasional Kalimantan Selatan.</p>
+          </div>
+          <div class="pt-3 border-t border-light-outline-variant font-mono text-mono-sm text-light-primary">5 Kuota Terbuka</div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-secondary">Perbankan Daerah</span>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">MoU Aktif</span>
+            </div>
+            <h2 class="font-title text-title-md text-light-primary">PT Bank Pembangunan Daerah Kalsel</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Banjarmasin • Program magang akuntansi dan layanan digital.</p>
+          </div>
+          <div class="pt-3 border-t border-light-outline-variant font-mono text-mono-sm text-light-primary">6 Kuota Terbuka</div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-secondary">Ketenagalistrikan</span>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">MoU Aktif</span>
+            </div>
+            <h2 class="font-title text-title-md text-light-primary">PT PLN (Persero) UIW Kalselteng</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Banjarbaru • Penempatan teknik listrik dan sistem kendali.</p>
+          </div>
+          <div class="pt-3 border-t border-light-outline-variant font-mono text-mono-sm text-light-primary">10 Kuota Terbuka</div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-secondary">Logistik &amp; Kepelabuhanan</span>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">MoU Aktif</span>
+            </div>
+            <h2 class="font-title text-title-md text-light-primary">PT Pelabuhan Indonesia (Persero)</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Trisakti, Banjarmasin • Administrasi bisnis &amp; logistik maritim.</p>
+          </div>
+          <div class="pt-3 border-t border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant">Periode Berikutnya: Mar 2027</div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="sistem-informasi" class="bg-light-primary text-light-on-primary border-t border-light-tertiary">
+      <div class="max-w-7xl mx-auto px-8 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="flex flex-col gap-3">
+          <div class="font-headline text-title-md text-accent">Politeknik Negeri Banjarmasin</div>
+          <p class="font-body text-body-md text-light-primary-container">Jl. Brigjen H. Hasan Basri, Kayutangi, Banjarmasin, Kalimantan Selatan 70123.</p>
+          <span class="font-mono text-mono-sm text-light-primary-container">Telp: (0511) 3305052</span>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <div class="font-headline text-title-md text-light-on-primary">Sistem Informasi</div>
+          <a href="#siakad" class="font-body text-body-md text-light-primary-container hover:text-accent">SIAKAD Poliban</a>
+          <a href="MitraDanLowonganMagang.html" class="font-body text-body-md text-light-primary-container hover:text-accent">SIMAGANG &amp; Karier</a>
+          <a href="#elearning" class="font-body text-body-md text-light-primary-container hover:text-accent">E-Learning Vokasi</a>
+          <a href="#perpus" class="font-body text-body-md text-light-primary-container hover:text-accent">Perpustakaan Digital</a>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <div class="font-headline text-title-md text-light-on-primary">Kemitraan &amp; Publikasi</div>
+          <a href="MitraDanLowonganMagang.html" class="font-body text-body-md text-light-primary-container hover:text-accent">Direktori Mitra Industri</a>
+          <a href="MitraDanLowonganMagang.html" class="font-body text-body-md text-light-primary-container hover:text-accent">Lowongan Magang Aktif</a>
+          <a href="DaftarBerita.html" class="font-body text-body-md text-light-primary-container hover:text-accent">Berita &amp; Pengumuman</a>
+          <a href="LoginAdmin.html" class="font-body text-body-md text-light-primary-container hover:text-accent">Login Admin Portal</a>
+        </div>
+        <div class="flex flex-col gap-3">
+          <div class="font-headline text-title-md text-light-on-primary">Jam Layanan Kemitraan</div>
+          <p class="font-body text-body-md text-light-primary-container">Senin – Jumat: 08.00 – 16.00 WITA</p>
+          <a href="mailto:humas@poliban.ac.id" class="font-mono text-mono-sm text-accent hover:underline">humas@poliban.ac.id</a>
+        </div>
+      </div>
+      <div class="border-t border-light-tertiary py-4 text-center font-body text-label-sm text-light-primary-container">
+        © 2026 Politeknik Negeri Banjarmasin. Hak Cipta Dilindungi.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      const isLowongan = tab === 'lowongan';
+      document.getElementById('panel-lowongan').hidden = !isLowongan;
+      document.getElementById('panel-mitra').hidden = isLowongan;
+      document.getElementById('tab-lowongan').className = isLowongan
+        ? 'px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change'
+        : 'px-4 py-2 rounded text-light-on-surface-variant font-label text-label-lg hover:text-light-primary transition-colors duration-state-change';
+      document.getElementById('tab-mitra').className = !isLowongan
+        ? 'px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change'
+        : 'px-4 py-2 rounded text-light-on-surface-variant font-label text-label-lg hover:text-light-primary transition-colors duration-state-change';
+    }
+  </script>
+</body>
+</html>

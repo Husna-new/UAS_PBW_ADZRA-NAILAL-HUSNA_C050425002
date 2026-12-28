@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Portal Politeknik Negeri Banjarmasin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Utility Bar -->
+    <div class="bg-light-primary text-light-on-primary border-b border-light-tertiary">
+      <div class="max-w-7xl mx-auto px-8 py-2 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-6">
+          <span class="font-label text-label-sm flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-base text-accent" aria-hidden="true">campaign</span>
+            Pendaftaran Magang Industri Semester Genap 2027 Dibuka hingga 20 Jan 2027
+          </span>
+        </div>
+        <div class="flex items-center gap-5">
+          <a href="#sistem-informasi" class="font-label text-label-sm hover:text-accent transition-colors duration-state-change">SIAKAD</a>
+          <a href="#sistem-informasi" class="font-label text-label-sm hover:text-accent transition-colors duration-state-change">SIMAGANG</a>
+          <a href="LoginAdmin.html" class="font-label text-label-sm text-accent hover:underline flex items-center gap-1">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">admin_panel_settings</span>
+            Portal Admin
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Sticky Navbar -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant shadow-sm">
+      <div class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between gap-6">
+        <a href="Beranda.html" class="flex items-center gap-3 shrink-0">
+          <div class="w-11 h-11 rounded bg-light-primary flex items-center justify-center text-accent shrink-0">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-primary leading-tight">Politeknik Negeri Banjarmasin</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant">Portal Kemitraan Industri &amp; Magang</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-7">
+          <a href="Beranda.html" class="font-label text-label-lg text-light-primary border-b-2 border-accent py-2">Beranda</a>
+          <a href="Profil.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-2 transition-colors duration-state-change">Profil</a>
+          <a href="MitraDanLowonganMagang.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-2 transition-colors duration-state-change">Mitra &amp; Magang</a>
+          <a href="DaftarBerita.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-2 transition-colors duration-state-change">Berita</a>
+          <a href="#program-studi" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-2 transition-colors duration-state-change">Program Studi</a>
+          <a href="#fasilitas" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary py-2 transition-colors duration-state-change">Fasilitas</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <!-- COMPONENT: button-primary -->
+          <a
+            href="MitraDanLowonganMagang.html"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-light-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change shadow-sm"
+          >
+            <span data-design-text-token="label-lg">Cari Lowongan</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- 1. Hero Slider -->
+      <section aria-label="Sorotan Utama" class="relative bg-light-primary text-light-on-primary overflow-hidden">
+        <div id="hero-slide-1" class="relative min-h-[500px] flex items-center">
+          <img src="images/hero_magang_industri.jpg" alt="Mahasiswa Poliban berkolaborasi bersama mentor industri" class="absolute inset-0 w-full h-full object-cover opacity-30">
+          <div class="relative z-10 max-w-7xl mx-auto px-8 py-16 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 flex flex-col gap-5">
+              <div class="inline-flex items-center gap-2 self-start">
+                <!-- COMPONENT: badge-status -->
+                <span
+                  data-component-id="badge-status"
+                  data-component-type="badge"
+                  data-component-variant="status"
+                  role="status"
+                  class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm"
+                >
+                  <span data-design-text-token="label-sm">Fokus Kemitraan 2027</span>
+                </span>
+              </div>
+              <h1 class="font-display text-display-lg text-light-on-primary text-balance">
+                Jembatan Talenta Vokasi Menuju Industri Unggulan
+              </h1>
+              <p class="font-body text-body-lg text-light-primary-container max-w-prose text-pretty">
+                Temukan ratusan lowongan magang bersertifikat dari 140+ mitra industri nasional dan multinasional yang terhubung langsung dengan program studi Politeknik Negeri Banjarmasin.
+              </p>
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a
+                  href="MitraDanLowonganMagang.html"
+                  data-component-id="button-primary"
+                  data-component-type="button"
+                  data-component-variant="primary"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change shadow-sm"
+                >
+                  <span data-design-text-token="label-lg">Jelajahi Lowongan Magang</span>
+                </a>
+                <a
+                  href="MitraDanLowonganMagang.html#mitra"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded border border-light-primary-container text-light-on-primary font-label text-label-lg hover:bg-light-tertiary transition-colors duration-state-change"
+                >
+                  <span>Lihat Daftar Mitra</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+              <div class="bg-light-surface-container-lowest text-light-on-surface rounded-md p-5 shadow-md flex flex-col gap-1">
+                <span class="font-headline text-headline-lg text-light-primary tabular-nums">142</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Mitra Industri Aktif</span>
+              </div>
+              <div class="bg-light-surface-container-lowest text-light-on-surface rounded-md p-5 shadow-md flex flex-col gap-1">
+                <span class="font-headline text-headline-lg text-light-primary tabular-nums">68</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Lowongan Magang Buka</span>
+              </div>
+              <div class="bg-light-surface-container-lowest text-light-on-surface rounded-md p-5 shadow-md flex flex-col gap-1">
+                <span class="font-headline text-headline-lg text-light-primary tabular-nums">1.240</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Mahasiswa Terserap</span>
+              </div>
+              <div class="bg-accent text-on-accent rounded-md p-5 shadow-md flex flex-col gap-1">
+                <span class="font-headline text-headline-lg tabular-nums">94%</span>
+                <span class="font-label text-label-sm">Tingkat Penyerapan Kerja</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="hero-slide-2" class="relative min-h-[500px] flex items-center" hidden>
+          <img src="images/hero_kampus_poliban.jpg" alt="Gedung Kampus Utama Politeknik Negeri Banjarmasin" class="absolute inset-0 w-full h-full object-cover opacity-30">
+          <div class="relative z-10 max-w-7xl mx-auto px-8 py-16 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-8 flex flex-col gap-5">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm self-start">
+                Kampus Vokasi Unggul Kalimantan Selatan
+              </span>
+              <h2 class="font-display text-display-lg text-light-on-primary text-balance">
+                Sinergi Pendidikan Vokasi &amp; Kebutuhan Dunia Kerja
+              </h2>
+              <p class="font-body text-body-lg text-light-primary-container max-w-prose text-pretty">
+                Didukung 5 jurusan unggulan, laboratorium berstandar industri, dan kurikulum berbasis proyek nyata bersama mitra strategis di sektor pertambangan, energi, dan teknologi informasi.
+              </p>
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a href="DaftarBerita.html" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
+                  Baca Berita Kampus
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <div class="max-w-7xl mx-auto px-8 pb-6 flex items-center justify-between relative z-20">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="showSlide(1)" id="dot-1" aria-label="Slide 1" class="w-8 h-2 rounded-full bg-accent transition-colors duration-state-change"></button>
+            <button type="button" onclick="showSlide(2)" id="dot-2" aria-label="Slide 2" class="w-3 h-2 rounded-full bg-light-primary-container opacity-60 hover:opacity-100 transition-colors duration-state-change"></button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="prevSlide()" aria-label="Slide sebelumnya" class="w-9 h-9 rounded border border-light-primary-container text-light-on-primary flex items-center justify-center hover:bg-light-tertiary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">chevron_left</span>
+            </button>
+            <button type="button" onclick="nextSlide()" aria-label="Slide berikutnya" class="w-9 h-9 rounded border border-light-primary-container text-light-on-primary flex items-center justify-center hover:bg-light-tertiary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Mitra Industri & Lowongan Magang (Primary Focus) -->
+      <section class="max-w-7xl mx-auto px-8 py-section">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider">Fokus Utama Portal</span>
+            <h2 class="font-headline text-headline-lg text-light-primary">Lowongan Magang &amp; Mitra Industri</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">
+              Peluang penempatan magang aktif yang telah diverifikasi oleh Unit Kerja Sama dan Hubungan Industri Poliban.
+            </p>
+          </div>
+          <a
+            href="MitraDanLowonganMagang.html"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-tertiary transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Lihat Semua Lowongan</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <!-- Lowongan 1 -->
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4 h-full"
+          >
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Dibuka</span>
+                </span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Kuota: 12</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-light-primary" data-design-text-token="title-md">Teknisi Pemeliharaan Alat Berat</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">PT Adaro Indonesia Tbk • Tabalong</p>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                Durasi 6 bulan • D3 Teknik Mesin &amp; Alat Berat • Uang saku &amp; asrama disediakan.
+              </p>
+            </div>
+            <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Tutup: 18 Jan 2027</span>
+              <a href="MitraDanLowonganMagang.html" class="px-4 py-2 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
+                Lihat Detail Magang
+              </a>
+            </footer>
+          </article>
+
+          <!-- Lowongan 2 -->
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4 h-full"
+          >
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Prioritas Mitra</span>
+                </span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Kuota: 8</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-light-primary" data-design-text-token="title-md">Junior Network &amp; Cloud Engineer</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">PT Telkom Indonesia Witel Kalsel • Banjarmasin</p>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                Durasi 6 bulan • D3/D4 Teknik Informatika &amp; Elektronika • Konversi 20 SKS MBKM.
+              </p>
+            </div>
+            <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Tutup: 15 Jan 2027</span>
+              <a href="MitraDanLowonganMagang.html" class="px-4 py-2 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
+                Lihat Detail Magang
+              </a>
+            </footer>
+          </article>
+
+          <!-- Lowongan 3 -->
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4 h-full"
+          >
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Segera Ditutup</span>
+                </span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Kuota: 5</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-light-primary" data-design-text-token="title-md">Asisten Pengawasan Proyek Sipil</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">PT Wijaya Karya (Persero) Tbk • Banjarbaru</p>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                Durasi 5 bulan • D3/D4 Teknik Sipil &amp; Bangunan Gedung • Sertifikat kompetensi K3.
+              </p>
+            </div>
+            <footer class="pt-4 border-t border-light-outline-variant flex items-center justify-between gap-3">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Tutup: 05 Jan 2027</span>
+              <a href="MitraDanLowonganMagang.html" class="px-4 py-2 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
+                Lihat Detail Magang
+              </a>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Partner Logo Strip -->
+        <div class="mt-8 bg-light-surface-container-low border border-light-outline-variant rounded-md p-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Mitra Industri Terdaftar:</span>
+            <div class="flex flex-wrap items-center gap-6 font-headline text-title-md text-light-primary">
+              <span>PT Adaro Indonesia</span>
+              <span class="text-light-outline-variant">•</span>
+              <span>PT Telkom Indonesia</span>
+              <span class="text-light-outline-variant">•</span>
+              <span>PT PLN (Persero)</span>
+              <span class="text-light-outline-variant">•</span>
+              <span>PT Wijaya Karya</span>
+              <span class="text-light-outline-variant">•</span>
+              <span>Bank Kalsel</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Sambutan Pimpinan -->
+      <section class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+        <div class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-4">
+            <div class="bg-light-surface-container-lowest p-3 rounded-md border border-light-outline-variant shadow-sm">
+              <img src="images/direktur_poliban.jpg" alt="Joni Riadi, S.S.T., M.T. — Direktur Politeknik Negeri Banjarmasin" class="w-full aspect-[3/4] object-cover rounded">
+            </div>
+          </div>
+          <div class="lg:col-span-8 flex flex-col gap-5">
+            <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider">Sambutan Pimpinan</span>
+            <h2 class="font-headline text-headline-lg text-light-primary text-balance">
+              Memperkuat Link and Match Vokasi bersama Dunia Industri Kalimantan Selatan
+            </h2>
+            <blockquote class="font-body text-body-lg text-light-on-surface leading-relaxed max-w-prose text-pretty">
+              “Politeknik Negeri Banjarmasin berkomitmen menghadirkan pendidikan vokasi yang adaptif terhadap transformasi industri. Melalui portal kemitraan dan magang ini, mahasiswa memperoleh akses langsung ke pengalaman kerja nyata, sementara mitra industri mendapatkan talenta terampil yang siap berkontribusi sejak hari pertama.”
+            </blockquote>
+            <div class="pt-2 flex flex-col gap-0.5">
+              <span class="font-headline text-title-md text-light-primary">Joni Riadi, S.S.T., M.T.</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">Direktur Politeknik Negeri Banjarmasin</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Berita & Pengumuman -->
+      <section class="max-w-7xl mx-auto px-8 py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Berita Terbaru (8 cols) -->
+          <div class="lg:col-span-8 flex flex-col gap-6">
+            <div class="flex items-end justify-between gap-4">
+              <div>
+                <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider">Kabar Kampus</span>
+                <h2 class="font-headline text-headline-lg text-light-primary">Berita Terkini</h2>
+              </div>
+              <a href="DaftarBerita.html" class="font-label text-label-lg text-light-primary hover:underline flex items-center gap-1">
+                Semua Berita
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+              <a
+                href="DetailBerita.html"
+                data-component-id="card-interactive"
+                data-component-type="card"
+                data-component-variant="interactive"
+                class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden hover:border-light-primary hover:shadow-md transition-colors duration-state-change flex flex-col h-full"
+              >
+                <img src="images/berita_kemitraan.jpg" alt="Penandatanganan MoU Poliban dan Mitra Industri" class="w-full h-48 object-cover">
+                <div class="p-5 flex flex-col gap-2 flex-1">
+                  <span class="font-label text-label-sm text-light-secondary">Kemitraan • 24 Des 2026</span>
+                  <h3 class="font-title text-title-md text-light-primary group-hover:underline" data-design-text-token="title-md">
+                    Poliban Teken MoU Magang Bersertifikat dengan 14 Perusahaan Energi
+                  </h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                    Kolaborasi mencakup penempatan 120 mahasiswa dan penyelarasan kurikulum bengkel alat berat.
+                  </p>
+                </div>
+              </a>
+
+              <a
+                href="DetailBerita.html"
+                data-component-id="card-interactive"
+                data-component-type="card"
+                data-component-variant="interactive"
+                class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden hover:border-light-primary hover:shadow-md transition-colors duration-state-change flex flex-col h-full"
+              >
+                <img src="images/berita_lab_vokasi.jpg" alt="Mahasiswa Vokasi di Laboratorium Otomasi" class="w-full h-48 object-cover">
+                <div class="p-5 flex flex-col gap-2 flex-1">
+                  <span class="font-label text-label-sm text-light-secondary">Akademik • 20 Des 2026</span>
+                  <h3 class="font-title text-title-md text-light-primary group-hover:underline" data-design-text-token="title-md">
+                    Tim Otomasi Poliban Raih Juara I Kontes Vokasi Nasional 2026
+                  </h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                    Inovasi kendali PLC hemat energi karya mahasiswa Teknik Elektro unggul di tingkat nasional.
+                  </p>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Pengumuman Penting (4 cols) -->
+          <div class="lg:col-span-4 flex flex-col gap-6">
+            <div>
+              <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider">Informasi Resmi</span>
+              <h2 class="font-headline text-headline-lg text-light-primary">Pengumuman</h2>
+            </div>
+
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md divide-y divide-light-outline-variant">
+              <div class="p-5 flex flex-col gap-2">
+                <div class="flex items-center gap-2">
+                  <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Pengumuman baru" class="inline-block w-2.5 h-2.5 rounded-full bg-accent"></span>
+                  <span class="font-label text-label-sm text-light-primary tabular-nums">26 Des 2026</span>
+                </div>
+                <h3 class="font-title text-title-md text-light-on-surface">Jadwal Pembekalan Magang Gelombang I Tahun 2027</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Wajib diikuti seluruh mahasiswa semester 6 di Gedung Serbaguna Poliban.</p>
+              </div>
+
+              <div class="p-5 flex flex-col gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">21 Des 2026</span>
+                <h3 class="font-title text-title-md text-light-on-surface">Batas Akhir Unggah Logbook Magang Semester Ganjil</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Pengisian melalui sistem SIMAGANG ditutup pada 30 Des 2026 pukul 23.59 WITA.</p>
+              </div>
+
+              <div class="p-5 flex flex-col gap-2">
+                <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">15 Des 2026</span>
+                <h3 class="font-title text-title-md text-light-on-surface">Pembukaan Beasiswa Ikatan Dinas Mitra Perbankan</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Khusus mahasiswa berprestasi Jurusan Akuntansi &amp; Administrasi Bisnis.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Program Studi & Fasilitas -->
+      <section id="program-studi" class="bg-light-surface-container-low border-t border-light-outline-variant py-section">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col gap-12">
+          <div>
+            <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider">Pendidikan Vokasi</span>
+            <h2 class="font-headline text-headline-lg text-light-primary mt-1">Jurusan &amp; Program Studi Unggulan</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-2">
+              <span class="font-mono text-mono-sm text-light-secondary">JURUSAN TEKNIK SIPIL &amp; KEBUMIAN</span>
+              <h3 class="font-title text-title-md text-light-primary">Teknik Sipil, Konstruksi Jalan &amp; Teknik Pertambangan</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Jenjang D3 &amp; D4 dengan fokus infrastruktur lahan basah dan geoteknik tambang.</p>
+            </div>
+
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-2">
+              <span class="font-mono text-mono-sm text-light-secondary">JURUSAN TEKNIK MESIN</span>
+              <h3 class="font-title text-title-md text-light-primary">Teknik Mesin &amp; Teknologi Rekayasa Otomasi</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Konsentrasi alat berat, manufaktur presisi, dan perawatan mesin industri.</p>
+            </div>
+
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-2">
+              <span class="font-mono text-mono-sm text-light-secondary">JURUSAN TEKNIK ELEKTRO</span>
+              <h3 class="font-title text-title-md text-light-primary">Teknik Informatika, Teknik Listrik &amp; Elektronika</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Pengembangan perangkat lunak, sistem tenaga listrik, dan jaringan telekomunikasi.</p>
+            </div>
+          </div>
+
+          <!-- Fasilitas Kampus -->
+          <div id="fasilitas" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div class="lg:col-span-6">
+              <img src="images/fasilitas_bengkel.jpg" alt="Bengkel dan Laboratorium Terpadu Poliban" class="w-full h-72 lg:h-80 object-cover">
+            </div>
+            <div class="lg:col-span-6 p-8 flex flex-col gap-4">
+              <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider">Fasilitas Terstandar Industri</span>
+              <h3 class="font-headline text-headline-md text-light-primary">38 Laboratorium &amp; Bengkel Praktik Terpadu</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Mahasiswa berlatih langsung menggunakan simulator alat berat, lab jaringan Cisco Academy, studio akuntansi digital, dan pusat uji material konstruksi bersertifikat KAN.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-1">
+                <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">Lab Komputer &amp; Jaringan</span>
+                <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">Bengkel Alat Berat</span>
+                <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">Uji Material Sipil</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Testimoni Mitra & Alumni -->
+      <section class="max-w-7xl mx-auto px-8 py-section">
+        <div class="mb-8">
+          <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider">Suara Mitra &amp; Alumni</span>
+          <h2 class="font-headline text-headline-lg text-light-primary mt-1">Dampak Nyata Program Magang</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+            <p class="font-body text-body-lg text-light-on-surface italic">
+              “Mahasiswa magang dari Poliban memiliki kesiapan teknis yang sangat baik. Dalam dua minggu pertama, mereka sudah mampu membaca diagram kelistrikan dan mengikuti prosedur K3 tambang secara disiplin.”
+            </p>
+            <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+              <div>
+                <div class="font-title text-title-md text-light-primary">Ir. Budi Santoso</div>
+                <div class="font-body text-body-md text-light-on-surface-variant">Human Capital Manager • PT Adaro Indonesia Tbk</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-accent text-on-accent font-label text-label-sm">Mitra Industri</span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+            <p class="font-body text-body-lg text-light-on-surface italic">
+              “Melalui portal magang Poliban, saya diterima magang sebagai Network Engineer di Telkom Witel Kalsel pada semester 6 dan langsung direkrut menjadi staf tetap setelah wisuda.”
+            </p>
+            <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+              <div>
+                <div class="font-title text-title-md text-light-primary">Nadia Rahmawati, A.Md.Kom.</div>
+                <div class="font-body text-body-md text-light-on-surface-variant">Alumni D3 Teknik Informatika 2025</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Alumni</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Tautan Sistem Informasi -->
+    <footer id="sistem-informasi" class="bg-light-primary text-light-on-primary border-t border-light-tertiary">
+      <div class="max-w-7xl mx-auto px-8 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="flex flex-col gap-3">
+          <div class="font-headline text-title-md text-accent">Politeknik Negeri Banjarmasin</div>
+          <p class="font-body text-body-md text-light-primary-container">
+            Jl. Brigjen H. Hasan Basri, Kayutangi, Banjarmasin, Kalimantan Selatan 70123.
+          </p>
+          <span class="font-mono text-mono-sm text-light-primary-container">Telp: (0511) 3305052</span>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <div class="font-headline text-title-md text-light-on-primary">Sistem Informasi</div>
+          <a href="#siakad" class="font-body text-body-md text-light-primary-container hover:text-accent">SIAKAD Poliban</a>
+          <a href="MitraDanLowonganMagang.html" class="font-body text-body-md text-light-primary-container hover:text-accent">SIMAGANG &amp; Karier</a>
+          <a href="#elearning" class="font-body text-body-md text-light-primary-container hover:text-accent">E-Learning Vokasi</a>
+          <a href="#perpus" class="font-body text-body-md text-light-primary-container hover:text-accent">Perpustakaan Digital</a>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <div class="font-headline text-title-md text-light-on-primary">Kemitraan &amp; Publikasi</div>
+          <a href="MitraDanLowonganMagang.html" class="font-body text-body-md text-light-primary-container hover:text-accent">Direktori Mitra Industri</a>
+          <a href="MitraDanLowonganMagang.html" class="font-body text-body-md text-light-primary-container hover:text-accent">Lowongan Magang Aktif</a>
+          <a href="DaftarBerita.html" class="font-body text-body-md text-light-primary-container hover:text-accent">Berita &amp; Pengumuman</a>
+          <a href="LoginAdmin.html" class="font-body text-body-md text-light-primary-container hover:text-accent">Login Admin Portal</a>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <div class="font-headline text-title-md text-light-on-primary">Jam Layanan Kemitraan</div>
+          <p class="font-body text-body-md text-light-primary-container">Senin – Jumat: 08.00 – 16.00 WITA</p>
+          <a href="mailto:humas@poliban.ac.id" class="font-mono text-mono-sm text-accent hover:underline">humas@poliban.ac.id</a>
+        </div>
+      </div>
+      <div class="border-t border-light-tertiary py-4 text-center font-body text-label-sm text-light-primary-container">
+        © 2026 Politeknik Negeri Banjarmasin. Hak Cipta Dilindungi.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    function showSlide(n) {
+      currentSlide = n;
+      document.getElementById('hero-slide-1').hidden = n !== 1;
+      document.getElementById('hero-slide-2').hidden = n !== 2;
+      document.getElementById('dot-1').className = n === 1
+        ? 'w-8 h-2 rounded-full bg-accent transition-colors duration-state-change'
+        : 'w-3 h-2 rounded-full bg-light-primary-container opacity-60 hover:opacity-100 transition-colors duration-state-change';
+      document.getElementById('dot-2').className = n === 2
+        ? 'w-8 h-2 rounded-full bg-accent transition-colors duration-state-change'
+        : 'w-3 h-2 rounded-full bg-light-primary-container opacity-60 hover:opacity-100 transition-colors duration-state-change';
+    }
+    function nextSlide() { showSlide(currentSlide === 1 ? 2 : 1); }
+    function prevSlide() { showSlide(currentSlide === 1 ? 2 : 1); }
+  </script>
+</body>
+</html>

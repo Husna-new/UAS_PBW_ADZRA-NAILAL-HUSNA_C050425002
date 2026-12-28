@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — Portal Poliban — Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body p-8 max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-light-primary mb-2">Card</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Kartu konten modular untuk menampilkan berita kampus, profil mitra industri, lowongan magang, program studi, dan ringkasan metrik admin.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">elevated</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-6">
+      Kartu tampilan standar dengan latar putih bersih dan garis tepi halus untuk memisahkan konten dari latar putih gading.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between"
+      >
+        <div class="p-6 flex flex-col gap-3">
+          <header class="flex flex-col gap-1">
+            <h3 class="font-title text-title-md text-light-primary" data-design-text-token="title-md">Poliban Perkuat Kemitraan Industri Pertambangan</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">24 Des 2026 • Humas Poliban</p>
+          </header>
+          <div>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Penandatanganan nota kesepahaman program magang bersertifikat bagi 120 mahasiswa tingkat akhir.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">action</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-6">
+      Kartu dengan baris tombol aksi di bagian bawah, ideal untuk lowongan magang yang membutuhkan aksi Lamar atau Lihat Detail.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4"
+      >
+        <header class="flex flex-col gap-1">
+          <h3 class="font-title text-title-md text-light-primary" data-design-text-token="title-md">Junior Network Engineer (Magang)</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">PT Telkom Indonesia • Banjarmasin</p>
+        </header>
+        <div>
+          <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Durasi 6 bulan • Terbuka untuk D3/D4 Teknik Informatika &amp; Teknik Elektro.</p>
+        </div>
+        <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Batas: 15 Jan 2027</span>
+          <button type="button" class="px-4 py-2 rounded bg-accent text-on-accent font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Lihat Detail Magang</span>
+          </button>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">interactive</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-6">
+      Kartu yang seluruh permukaannya dapat diklik untuk membuka detail berita atau profil mitra industri.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-interactive -->
+      <a
+        href="#detail"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 hover:border-light-primary hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change flex flex-col gap-3"
+      >
+        <header class="flex flex-col gap-1">
+          <h3 class="font-title text-title-md text-light-primary group-hover:underline" data-design-text-token="title-md">PT Adaro Indonesia Tbk</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Energi &amp; Pertambangan • Kalimantan Selatan</p>
+        </header>
+        <div>
+          <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Mitra strategis program magang alat berat, teknik sipil, dan akuntansi.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</body>
+</html>

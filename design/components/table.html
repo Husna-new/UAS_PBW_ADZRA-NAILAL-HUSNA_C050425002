@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table — Portal Poliban — Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body p-8 max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-light-primary mb-2">Table</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Tabel terstruktur untuk dashboard admin dalam mengelola berita, mitra industri, dan lowongan magang.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">standard</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-6">
+      Tabel baca-saja untuk ringkasan aktivitas terbaru pada dashboard admin.
+    </p>
+    <div class="w-full overflow-x-auto">
+      <!-- COMPONENT: table-standard -->
+      <div
+        data-component-id="table-standard"
+        data-component-type="table"
+        data-component-variant="standard"
+        class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden"
+      >
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">
+                <span data-design-text-token="label-sm">Mitra Industri</span>
+              </th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">
+                <span data-design-text-token="label-sm">Posisi Magang</span>
+              </th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase text-right">
+                <span data-design-text-token="label-sm">Kuota</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface">
+                <span data-design-text-token="body-md">PT Adaro Indonesia Tbk</span>
+              </td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant">
+                <span data-design-text-token="body-md">Maintenance Alat Berat</span>
+              </td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface text-right tabular-nums">
+                <span data-design-text-token="body-md">12</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">interactive</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-6">
+      Tabel manajemen konten dengan kolom aksi per baris (edit/hapus) untuk halaman Kelola Berita, Mitra, dan Lowongan.
+    </p>
+    <div class="w-full overflow-x-auto">
+      <!-- COMPONENT: table-interactive -->
+      <div
+        data-component-id="table-interactive"
+        data-component-type="table"
+        data-component-variant="interactive"
+        class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden"
+      >
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th scope="col" aria-sort="none" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">
+                <span data-design-text-token="label-sm">Judul / Entitas</span>
+              </th>
+              <th scope="col" aria-sort="ascending" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase">
+                <span data-design-text-token="label-sm">Tanggal</span>
+              </th>
+              <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant uppercase text-right">
+                <span data-design-text-token="label-sm">Aksi</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface">
+                <span data-design-text-token="body-md">Rekrutmen Magang Semester Genap 2027</span>
+              </td>
+              <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant tabular-nums">
+                <span data-design-text-token="body-md">24 Des 2026</span>
+              </td>
+              <td class="px-4 py-3.5 text-right">
+                <button type="button" class="text-light-primary font-label text-label-lg hover:underline">
+                  <span data-design-text-token="label-lg">Ubah</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
