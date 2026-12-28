@@ -68,7 +68,7 @@ abstract class AdminCrudController extends Controller
         $this->applyExtraFilters($query, $request);
 
         if ($q !== '') {
-            $pattern = '%'.addcslashes($q, '%_').'%';
+            $pattern = PortalFormat::likePattern($q);
             $query->where(function ($query) use ($pattern) {
                 foreach ($this->searchable as $column) {
                     $query->orWhereLike($column, $pattern);

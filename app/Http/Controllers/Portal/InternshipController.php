@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Portal;
 use App\Http\Controllers\Controller;
 use App\Models\Internship;
 use App\Models\Partner;
+use App\Support\PortalFormat;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
@@ -22,7 +23,7 @@ class InternshipController extends Controller
             ->when($status !== '', fn ($queryBuilder) => $queryBuilder->where('status', $status))
             ->when($studyProgram !== '', fn ($queryBuilder) => $queryBuilder->where('study_program', $studyProgram))
             ->when($query !== '', function ($queryBuilder) use ($query) {
-                $pattern = '%'.addcslashes($query, '%_').'%';
+                $pattern = PortalFormat::likePattern($query);
                 $queryBuilder->where(function ($queryBuilder) use ($pattern) {
                     $queryBuilder->whereLike('title', $pattern)
                         ->orWhereLike('location', $pattern)

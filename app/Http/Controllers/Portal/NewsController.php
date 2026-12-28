@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Portal;
 
 use App\Http\Controllers\Controller;
 use App\Models\Post;
+use App\Support\PortalFormat;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
@@ -18,7 +19,7 @@ class NewsController extends Controller
             ->where('is_published', true)
             ->when($category !== '', fn ($queryBuilder) => $queryBuilder->where('category', $category))
             ->when($query !== '', function ($queryBuilder) use ($query) {
-                $pattern = '%'.addcslashes($query, '%_').'%';
+                $pattern = PortalFormat::likePattern($query);
                 $queryBuilder->where(function ($queryBuilder) use ($pattern) {
                     $queryBuilder->whereLike('title', $pattern)
                         ->orWhereLike('excerpt', $pattern)

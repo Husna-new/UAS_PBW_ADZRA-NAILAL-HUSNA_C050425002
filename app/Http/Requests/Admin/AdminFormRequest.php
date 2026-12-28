@@ -17,6 +17,19 @@ abstract class AdminFormRequest extends FormRequest
         return true;
     }
 
+    /**
+     * Kolom boolean pada PostgreSQL tidak menerima 1/0 atau "1"/"0".
+     * Normalisasi nilai tervalidasi ke bool asli agar aman untuk query dan penyimpanan.
+     */
+    protected function passedValidation(): void
+    {
+        foreach (['is_active', 'is_published'] as $field) {
+            if ($this->has($field)) {
+                $this->merge([$field => $this->boolean($field)]);
+            }
+        }
+    }
+
     protected function routeId(): ?int
     {
         $record = $this->route('record');

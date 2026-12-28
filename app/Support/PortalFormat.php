@@ -22,6 +22,15 @@ class PortalFormat
         return sprintf('%d %s %d', $carbon->day, self::MONTHS[$carbon->month - 1], $carbon->year);
     }
 
+    /**
+     * Pola pencarian LIKE portabel untuk MySQL dan PostgreSQL.
+     * Backslash ikut di-escape karena menjadi karakter escape bawaan pada kedua DB.
+     */
+    public static function likePattern(string $query): string
+    {
+        return '%'.addcslashes(trim($query), '\\%_').'%';
+    }
+
     public static function badgeClass(string $status): string
     {
         return match ($status) {

@@ -28,6 +28,17 @@ class Post extends Model
     /** @use HasFactory<PostFactory> */
     use HasFactory;
 
+    protected static function booted(): void
+    {
+        // PostgreSQL mengurutkan NULL di depan pada ORDER BY DESC;
+        // artikel terbit selalu memiliki tanggal terbit agar urutan konsisten di kedua DB.
+        static::saving(function (self $post): void {
+            if ($post->is_published && $post->published_at === null) {
+                $post->published_at = now();
+            }
+        });
+    }
+
     public function author(): BelongsTo
     {
         return $this->belongsTo(User::class, 'author_id');
