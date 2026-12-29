@@ -17,7 +17,7 @@
 - **Mitra Industri & Lowongan Magang (Modul Khusus):** Daftar perusahaan mitra yang bekerja sama, serta daftar lowongan magang lengkap dengan informasi posisi, syarat singkat, dan batas waktu pendaftaran.
 - **Footer:** Tautan cepat menuju sistem informasi kampus.
 
-## 4. Fitur admin (Wajib login)
+## 4. FFitur admin & editor (Wajib login)
 - Login dan logout (tanpa fitur daftar akun baru untuk umum).
 - Dashboard ringkasan data.
 - CRUD (Tambah, Lihat, Edit, Hapus) konten dasar: hero slider, sambutan, visi-misi, berita, pengumuman, program studi, fasilitas, testimoni, tautan footer, dan akun pengguna.
